@@ -45,6 +45,8 @@ def run(
     verbosity: int = logging.WARNING,
     output_filetype: Literal[".csv", ".parquet"] = ".csv",
     adaptive_nonwear: bool = True,
+    spt_threshold: float = 0.2,
+    sib_threshold: int = 5,
 ) -> Union[writers.OrchestratorResults, Dict[str, writers.OrchestratorResults]]:
     """Runs main processing steps for wristpy on single files, or directories.
 
@@ -140,6 +142,8 @@ def run(
             nonwear_algorithm=nonwear_algorithm,
             allow_duplicates=allow_duplicates,
             adaptive_nonwear=adaptive_nonwear,
+            spt_threshold=spt_threshold,
+            sib_threshold=sib_threshold,
         )
 
     return _run_directory(
@@ -154,6 +158,8 @@ def run(
         nonwear_algorithm=nonwear_algorithm,
         allow_duplicates=allow_duplicates,
         adaptive_nonwear=adaptive_nonwear,
+        spt_threshold=spt_threshold,
+        sib_threshold=sib_threshold,
     )
 
 
@@ -172,6 +178,8 @@ def _run_directory(
     activity_metric: Sequence[Literal["enmo", "mad", "ag_count", "mims"]] = ["enmo"],
     allow_duplicates: bool = False,
     adaptive_nonwear: bool = True,
+    spt_threshold: float = 0.2,
+    sib_threshold: int = 5,
 ) -> Dict[str, writers.OrchestratorResults]:
     """Runs main processing steps for wristpy on directories.
 
@@ -272,6 +280,8 @@ def _run_directory(
                     activity_metric=activity_metric,
                     allow_duplicates=allow_duplicates,
                     adaptive_nonwear=adaptive_nonwear,
+                    spt_threshold=spt_threshold,
+                    sib_threshold=sib_threshold,
                 )
             except Exception as e:
                 logger.error("Did not run file: %s, Error: %s", file, e)
@@ -293,6 +303,8 @@ def _run_file(
     nonwear_algorithm: Sequence[Literal["ggir", "cta", "detach"]] = ["ggir"],
     allow_duplicates: bool = False,
     adaptive_nonwear: bool = True,
+    spt_threshold: float = 0.2,
+    sib_threshold: int = 5,
     verbosity: int = logging.WARNING,
 ) -> writers.OrchestratorResults:
     """Runs main processing steps for wristpy and returns data for analysis.
@@ -434,7 +446,10 @@ def _run_file(
         epoch_length=epoch_length,
     )
 
-    sleep_detector = analytics.GgirSleepDetection(anglez)
+    sleep_detector = analytics.GgirSleepDetection(
+        anglez,
+        spt_threshold,
+        sib_threshold,)
     sleep_parameters = sleep_detector.run_sleep_detection()
     sleep_array, nonwear_epoch = analytics.sleep_cleanup(
         sleep_windows=sleep_parameters.sleep_windows,

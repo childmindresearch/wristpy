@@ -40,6 +40,8 @@ def test_main_default(
         verbosity=logging.INFO,
         output_filetype=".csv",
         adaptive_nonwear=True,
+        spt_threshold=0.2,
+        sib_threshold=5,
     )
 
 
@@ -73,6 +75,8 @@ def test_main_with_metrics(
         epoch_length=5,
         allow_duplicates=False,
         adaptive_nonwear=True,
+        spt_threshold=0.2,
+        sib_threshold=5,
         verbosity=logging.INFO,
     )
 
@@ -99,6 +103,8 @@ def test_main_with_multiple_metrics(
         verbosity=logging.INFO,
         allow_duplicates=False,
         adaptive_nonwear=True,
+        spt_threshold=0.2,
+        sib_threshold=5,
     )
 
 
@@ -133,6 +139,10 @@ def test_main_with_options(
                 "ggir",
                 "-d",
                 "--no-adaptive-nonwear",
+                "--spt-threshold",
+                "0.2",
+                "--sib-threshold",
+                "5",
             ]
         ),
     )
@@ -149,6 +159,8 @@ def test_main_with_options(
         output_filetype=".csv",
         allow_duplicates=True,
         adaptive_nonwear=False,
+        spt_threshold=0.2,
+        sib_threshold=5,
     )
 
 
@@ -203,6 +215,8 @@ def test_main_verbosity(
         output_filetype=".csv",
         allow_duplicates=False,
         adaptive_nonwear=True,
+        spt_threshold=0.2,
+        sib_threshold=5,
     )
 
 

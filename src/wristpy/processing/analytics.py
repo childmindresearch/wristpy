@@ -56,6 +56,8 @@ class GgirSleepDetection:
     def __init__(
         self,
         anglez: models.Measurement,
+        spt_threshold: float = 0.2,
+        sib_threshold: int = 5,
     ) -> None:
         """Initialize the SleepDetection class with default attributes.
 
@@ -63,6 +65,8 @@ class GgirSleepDetection:
             anglez: the raw anglez data, calculated from calibrated acceleration.
         """
         self.anglez = anglez
+        self.spt_threshold = spt_threshold
+        self.sib_threshold = sib_threshold
 
     def run_sleep_detection(
         self,
@@ -87,8 +91,8 @@ class GgirSleepDetection:
         spt_window_length = datetime.timedelta(seconds=5)
         sib_window_length = datetime.timedelta(minutes=5)
 
-        spt_window = self._spt_window(self.anglez)
-        sib_periods = self._calculate_sib_periods(self.anglez)
+        spt_window = self._spt_window(self.anglez, self.spt_threshold)
+        sib_periods = self._calculate_sib_periods(self.anglez, self.sib_threshold)
 
         spt_window_periods = _find_periods(spt_window, spt_window_length)
         sib_window_periods = _find_periods(sib_periods, sib_window_length)

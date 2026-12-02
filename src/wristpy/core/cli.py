@@ -170,6 +170,18 @@ def main(
         "--adaptive-nonwear/--no-adaptive-nonwear",
         help="Absorb nonwear immediately preceding detected sleep. Enabled by default.",
     ),
+    spt_threshold: float = typer.Option(
+        0.2,
+        "--spt-threshold",
+        help="The threshold for the median of the absolute difference of 5-s moving"
+        "mean of the z angle. Default value is 0.2 based on new GGIR default.",
+    ),
+    sib_threshold: int = typer.Option(
+        5,
+        "--sib-threshold",
+        help="The threshold, in degrees, for inactivity based on the sum of a 5-min"
+        "period. Default value is 5.",
+    ),
     verbosity: bool = typer.Option(
         False,
         "-v",
@@ -213,6 +225,8 @@ def main(
             output_filetype=output_filetype.value,
             allow_duplicates=allow_duplicates,
             adaptive_nonwear=adaptive_nonwear,
+            spt_threshold=spt_threshold,
+            sib_threshold=sib_threshold,
         )
     except exceptions.EmptyDirectoryError as e:
         typer.echo(f"Error: {e}", err=True)
